@@ -1,0 +1,11 @@
+LLM usage disclosure
+
+We used ChatGPT (OpenAI) as a development assistant during this exercise for explanations, implementation suggestions, C code review/refactoring, debugging, and test/submission tooling. The assistance included suggested code snippets and fixes, which we reviewed, adapted, and tested in the course's isolated lab environment.
+
+Representative prompts (paraphrased):
+- Explain DNS referrals, negative answers (NODATA/NXDOMAIN), SOA records, QNAME minimization, and the lecture's Kaminsky-style attack flow.
+- Review C functions for packet parsing, DNS response construction, socket communication, timeouts, state recovery, and adaptive PRNG synchronization;
+- Help diagnose failed lab runs using BIND cache snapshots, DNS packet captures, resolver logs, and client debug output.
+
+The final code, testing decisions, and submission contents were checked by the submitters. 
+LLM suggestions were not treated as proof of correctness; compilation and DNS results were examined separately.
