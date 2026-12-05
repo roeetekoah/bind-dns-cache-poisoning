@@ -1,0 +1,13 @@
+Our implementation uses the RRset-based DNS cache-poisoning technique presented in the course, within the isolated lab environment. 
+The attacker-controlled authoritative server provides a 24-record A RRset for observing BIND's record-order randomization and serves 
+the configured target's A record as 192.168.1.66. The client reads TARGET_ZONE and TARGET_LABEL at runtime, prepares the relevant NS 
+cache state to account for QNAME minimization, and obtains four consecutive RRset observations. It reconstructs the corresponding 
+32-bit PRNG outputs from the permutations using the Chinese Remainder Theorem and recovers the Xoshiro128** state using the method 
+taught in class.
+
+Before the final DNS transaction, the client sends an additional RRset observation and a fresh child-name query consecutively, then 
+uses the observation to synchronize its PRNG state. It predicts the resolver's transaction identifiers and constructs an NS referral 
+associating the target name with the attacker-controlled nameserver, rather than sending a forged direct A answer for the target. A
+brief configurable delay allows time for the resolver to process the query, although it does not guarantee scheduling. The attacker-
+controlled server can then answer a later lookup of the target. We implemented DNS parsing, packet serialization, socket communication,
+ and raw packet construction in C and verified results using resolver-cache inspection and victim-client DNS lookups.
