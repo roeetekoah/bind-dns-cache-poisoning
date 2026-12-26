@@ -10,7 +10,7 @@ The key question was whether the resolver had retained the change. A packet capt
 
 Two DNS answers can contain the same records in different orders and convey the same information to an application. To someone studying the resolver, the ordering carries an additional signal about the software that produced it.
 
-In the published attack, that signal exposes enough information about the pseudorandom generator to undermine the resolver’s ability to distinguish legitimate replies from forged ones. I implemented the state reconstruction and the network components in C.
+In the published attack, that signal exposes enough information about the pseudorandom generator to undermine the resolver’s ability to distinguish legitimate replies from forged ones. I implemented the [state reconstruction](src/prng_analysis.c) and the [network components](src/) in C: recovering the generator state from the observed orderings, predicting the resolver’s next source port and transaction ID, and forging an NS referral that hands the target name to a server I controlled.
 
 The change affected delegation. A resolver caches information about which server can answer for a domain, as well as individual name-to-address mappings. In my lab demonstration, the resolver came to trust a server I controlled for the target name. A later lookup then returned my chosen address.
 
