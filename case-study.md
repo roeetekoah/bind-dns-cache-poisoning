@@ -32,4 +32,4 @@ These observations describe the vulnerable lab configuration. They make no claim
 
 ## Scope and attribution
 
-The vulnerability research is [Ben-Simhon and Klein’s](https://www.usenix.org/conference/usenixsecurity26/presentation/ben-simhon). My work was to implement the course variant, exercise it in the isolated network and verify its effects. I used ChatGPT for implementation suggestions, code review, debugging and test tooling.
+The vulnerability research is [Ben-Simhon and Klein’s](https://www.usenix.org/conference/usenixsecurity26/presentation/ben-simhon). My work was to implement the course variant, exercise it in the isolated network and verify its effects.

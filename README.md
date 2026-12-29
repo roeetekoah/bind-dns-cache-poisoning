@@ -21,7 +21,7 @@ A DNS resolver can return the same records in different orders. In the vulnerabl
 | --- | --- |
 | [`src/`](src/) | Modular C implementation — attacker client ([`attacker_client.c`](src/attacker_client.c)) and authoritative server ([`attacker_server.c`](src/attacker_server.c)), DNS wire-format protocol ([`dns_protocol.c`](src/dns_protocol.c)), socket and raw-packet communication ([`dns_communications.c`](src/dns_communications.c)), PRNG state recovery ([`prng_analysis.c`](src/prng_analysis.c)), lab configuration ([`lab_config.h`](src/lab_config.h)) — plus the single-file build script. |
 | [`tests/`](tests/) | The validation harness: repeated end-to-end runs, lab-behaviour checks, and offline C fixtures that compile against the actual modules. |
-| [`docs/`](docs/) | The submitted technical explanation and the LLM-use disclosure. |
+| [`docs/`](docs/) | The submitted technical explanation. |
 | [`case-study.md`](case-study.md) | A narrative account of the attack and how I verified it. |
 
 The code targets the isolated six-container course lab; `src/lab_config.h` holds its addresses and parameters. It is not a general-purpose tool and makes no claim about other BIND releases or production deployments.
@@ -51,5 +51,3 @@ This writes `out/attacker_client.c` and `out/attacker_server.c`, each a self-con
 ## Research credit
 
 I implemented this project as cybersecurity coursework at the Hebrew University of Jerusalem. The underlying attack is due to Omer Ben-Simhon and Amit Klein, [*DNS Cache Poisoning Like it’s 2006*](https://www.usenix.org/conference/usenixsecurity26/presentation/ben-simhon), USENIX Security 2026.
-
-I used ChatGPT as a development assistant for implementation suggestions, code review, debugging and test tooling; see [`docs/llm_report.txt`](docs/llm_report.txt). I reviewed, adapted and tested all of it in the isolated lab.
